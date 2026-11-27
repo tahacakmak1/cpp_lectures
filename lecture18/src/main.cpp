@@ -9,11 +9,9 @@ class MyClass1 {
     class Nested {
         void foo(); // VALID
         void bar(); // VALID
-
     };
 
     // void Nested::bar() { return; } // INVALID
-
 };
 
 void MyClass1::Nested::foo() { return; } // VALID
