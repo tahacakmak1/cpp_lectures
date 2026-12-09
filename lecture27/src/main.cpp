@@ -1,37 +1,30 @@
-#include "Audi.h"
-#include "ICar.h"
-#include "Mercedes.h"
-
 #include <iostream>
 
-template<typename T, std::size_t SIZE>
-constexpr std::size_t asize(T const (&)[SIZE]) {
-    return SIZE;
-}
+class Base {
+public:
+    virtual ~Base() = default;
+};
 
-template<typename T, typename U>
-void func(T (*)(U)) {}
+class Der : public Base {
+public:
+    void foo() { std::cout << "Der::foo() called\n"; }
+};
 
-double foo(int) { return 5.; }
+class Dez : public Base {};
 
-void bar(double) {}
-
-void baz(car::ICar* carptr) {
-    carptr->start();
-    if (auto audiptr = dynamic_cast<car::Mercedes*>(carptr)) {
-        audiptr->sunroof();
-    }
-    carptr->stop();
+void func(Base& baseref) {
+    Der& derref = dynamic_cast<Der&>(baseref);
+    derref.foo();
 }
 
 int main() {
-    func(foo); // T will be deduced to double. U will be deduced to int
-    func(bar); // T will be deduced to void. U will be deduced to double
-    double arr[3] = {5., 3., 8.};
-    std::cout << asize(arr) << '\n';
-
-    car::Audi     a;
-    car::Mercedes m;
-    baz(&a);
-    baz(&m);
+    try {
+        Der myder;
+        Dez mydez;
+        func(myder);
+        func(mydez);
+    }
+    catch (std::exception const& ex) {
+        std::cout << "Exception caught: " << ex.what() << '\n';
+    }
 }

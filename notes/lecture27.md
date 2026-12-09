@@ -104,7 +104,8 @@ In previous lectures, different types of casting were introduced. These were,
 - `reinterpret_cast<type>(target)`
 - `dynamic_cast<type>(target)`
 
-This is were `dynamic_cast` is used.
+This is were `dynamic_cast` is used. It checks the safety of a down casting (casting from base to
+derived class).
 
 ```cpp
 #include <iostream>
@@ -128,7 +129,7 @@ public:
 
     void stop() override { std::cout << "Mercedes::stop()\n"; }
 
-    void sunroof() { std::cout << "Mercedes::sunroof()\n"; }
+    virtual void sunroof() { std::cout << "Mercedes::sunroof()\n"; }
 };
 
 void func(ICar* carptr) {
@@ -157,3 +158,80 @@ Above code snippet will have the following output
 > Mercedes::start()  
 > Mercedes::sunroof()  
 > Mercedes::stop()
+
+##### ###REMAK.142###
+
+> It should be noted that the above code snippet has a bad design. A check on the argument that was
+> passed to the function being necessary basically loses the main advantage of virtual dispatch
+> mechanism of runtime polymorphism.  
+> This code snippet is written this way purely to demonstrate the purpose of `dynamic_cast`.
+
+##### ###REMARK.143###
+
+> `dynamic_cast` has a crucial constraint. It's operand must be a polymorphic type. Due to this,
+> following code snipper is invalid.
+>
+> ```cpp
+> class Base {};
+>
+> class Der : public Base {};
+> 
+> int main() {
+>     Der   myder;
+>     Base* bptr = &myder;
+>     Der*  dptr = dynamic_cast<Der*>(bptr);
+> }
+> ```
+>
+> Easiest way to overcome this is introducing a `virtual` function to `Base`, which will make `Base`
+> a polymorphic type.
+
+##### ###REMARK.144###
+
+> Assume we have a third `class` called `MercedesA180` that inherits from `Mercedes` which inherits
+> from `ICar`. Will the `dynamic_cast` be able to cast the `carptr` that was initialized with
+> `MercedesA180*` to a `Mercedes*` ?  
+> Yes it will.
+
+#### Using Reference Semantics Instead of Pointer
+
+As said before, if `dynamic_cast` cannot cast the operand to the target type it will return
+`nullptr`. Since there is no such thing as a null reference, it will throw an exception.
+
+```cpp
+#include <iostream>
+
+class Base {
+public:
+    virtual ~Base() = default;
+};
+
+class Der : public Base {
+public:
+    void foo() { std::cout << "Der::foo() called\n"; }
+};
+
+class Dez : public Base {};
+
+void func(Base& baseref) {
+    Der& derref = dynamic_cast<Der&>(baseref);
+    derref.foo();
+}
+
+int main() {
+    try {
+        Der myder;
+        Dez mydez;
+        func(myder);
+        func(mydez);
+    }
+    catch (std::exception const& ex) {
+        std::cout << "Exception caught: " << ex.what() << '\n';
+    }
+}
+```
+
+Above code snippet will have the following output
+
+> Der::foo() called  
+> Exception caught: std::bad_cast

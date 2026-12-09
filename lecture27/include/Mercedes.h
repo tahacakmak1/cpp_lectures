@@ -9,6 +9,6 @@ public:
     void start() override;
     void stop() override;
     void print(std::ostream& os) const override;
-    void sunroof();
+    virtual void sunroof();
 };
 } // namespace car
