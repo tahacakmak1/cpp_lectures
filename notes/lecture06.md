@@ -73,45 +73,43 @@ decltype(a)    b;                   // Here a is an identifier, so decltype(a) =
 decltype(a[0]) c = a[1];            // Here a[0] is an L val. expr., so decltype(a[0]) = int&.
 ```
 
-##### ###REMARK.26###
+> **Remark#26**
+>
+> ```cpp
+> int           x;
+> decltype(x)   a;                    // Here x is an identifier, so decltype(x) = int.
+> decltype((x)) b;                    // Here (x) is an L val. expre., so decltype((x)) = int&.
+> ```
 
-```cpp
-int           x;
-decltype(x)   a;                    // Here x is an identifier, so decltype(x) = int.
-decltype((x)) b;                    // Here (x) is an L val. expre., so decltype((x)) = int&.
-```
+> **Remark#27**  
+> Operand of the decltype is unevaluated context. operand of the sizeof is also unevaluated.
+>
+> ```cpp
+> int x = 10;
+> decltype(x++) y = 5;
+> decltype(++x) z = y;
+> int main()
+> {
+>     std::cout << x << "\n"; // Outputs 10, because operand of declytpe is unevaluated.
+>     return 0;
+> }
+> ```
 
-##### ###REMARK.27###
-
-Operand of the decltype is unevaluated context. operand of the sizeof is also unevaluated.
-
-```cpp
-int x = 10;
-decltype(x++) y = 5;
-decltype(++x) z = y;
-int main()
-{
-    std::cout << x << "\n"; // Outputs 10, because operand of declytpe is unevaluated.
-    return 0;
-}
-```
-
-##### ###REMARK.28###
-
-In auto top level const is lost, but in decltype it is not.
-
-```cpp
-int const   x{};
-decltype(x) y = 10;         // As if it is int const y = 10, so decltype(x) = int const.
-```
+> **Remark#28**  
+> In `auto` top level const is lost, but in `decltype` it is not.
+>
+> ```cpp
+> int const   x{};
+> decltype(x) y = 10;         // As if it is int const y = 10, so decltype(x) = int const.
+> ```
 
 ## Default Arguments of Functions
 
 Parameter (Formal Parameter)  
 Argument (Actual Parameter)
 
-##### ###REMARK.29###
-
+> **Remark#29**
+>
 > ```cpp
 > int foo(int x);             // Here x is a parameter of the function foo.
 > foo(5);                     // Here 5 is the argument.
@@ -122,8 +120,8 @@ Argument (Actual Parameter)
 > func(x, y);                 // func(x, y, 10);
 > ```
 
-##### ###REMARK.30###
-
+> **Remark#30**
+>
 > ```cpp
 > int func(int, int = 5, int);    // Syntax error. Every following argument after a default argument
 >                          // must also have a default argument. But there is an exception to this.
@@ -133,8 +131,7 @@ Argument (Actual Parameter)
 >                               // So calling func as func(1) would mean func(1, 5, 10).
 > ```
 
-##### ###REMARK.31###
-
+> **Remark#31**  
 > Default arguments do not have to be a constant expression.
 >
 > ```cpp
@@ -143,8 +140,7 @@ Argument (Actual Parameter)
 > f2();                           // f2(f1()) ==> f2(f1(0))
 > ```
 
-##### ###REMARK.32###
-
+> **Remark#32**  
 > Declaration of default arguments both in the function declaration and in the function definition
 > causes syntax error.
 >
@@ -175,8 +171,8 @@ Argument (Actual Parameter)
 > // this is also well-formed
 > ```
 
-##### ###REMARK.33###
-
+> **Remark#33**
+>
 > ```cpp
 > int func(int, int, int = 10);
 > int func(int, int, int = 10);           // Is a syntax error because it's a redefinition.
@@ -264,8 +260,7 @@ enum class Colour2 : unsigned char { WHITE, GREY, BLACK, GREEN };   // enum clas
   int x = static_cast<int>(mycolour);  // Is correct, because the casting is done explicitly.
   ```
 
-##### ###REMARK.34###
-
+> **Remark#34**  
 > Using enum declaration can grant access to the elements of a scoped enum without scope resolution
 > operator. This is available with C++20.
 >
@@ -277,13 +272,11 @@ enum class Colour2 : unsigned char { WHITE, GREY, BLACK, GREEN };   // enum clas
 > Colour c2 = GREEN;
 > ```
 
-##### ###REMARK.35###
-
+> **Remark#35**  
 > If you use two "`using enum`" declarations in the same scope, you would create an error if those
 > two scoped enums have a name clash. Compiler checks this on the compile time.
 
-##### ###REMARK.36###
-
+> **Remark#36**  
 > Can also be used like this
 >
 > ```cpp

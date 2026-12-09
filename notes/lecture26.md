@@ -74,8 +74,7 @@ exception will be rethrown. It will have the following output
 > Exception caught, in Myclass::Myclass(): std::bad_alloc  
 > Exception caught, in main(): std::bad_alloc
 
-##### ###REMARK.138###
-
+> **Remark#138**  
 > Function `try` blocks do not affect the initilization of it's parameters, e.g.
 >
 > ```cpp
@@ -150,8 +149,7 @@ Instead of the `typename` keyword, `class` keyword can also be used. In this con
 same. The reason for both of these to work is when templates were introduced, `typename` keyword did
 not exist.
 
-##### ###REMARK.139###
-
+> **Remark#139**  
 > Before C++20, the non-type parameter has to be an integral or a pointer or a reference type but,
 > with C++20 it can be a real number type as well.
 
@@ -278,8 +276,7 @@ All of the code snippets above are valid.
 Defining a template function in a header file without using `inline` keyword does not violate ODR.
 This is also the reason for template codes _almost_ exclusively being in header files.
 
-##### ###REMARK.140###
-
+> **Remark#140**  
 > The only difference between Template Type Deduction and `auto` Type deduction is shown in the code
 > snippet below
 >

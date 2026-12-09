@@ -195,8 +195,7 @@ Classes that have overloded the `()` operator are called
 1. Functor Class
 2. Function Object Class
 
-##### ###REMARK.94###
-
+> **Remark#94**  
 > Operator functions cannot take default arguments, except the `operator()`.
 >
 > ```cpp
@@ -249,15 +248,14 @@ private:
 - It provides conversion from the class to a specified type. Not the other way around, that is
   achieved with conversion constructors.
 
-##### ###REMARK.95###
-
+> **Remark#95**  
 > If a conversion is done by one of the following sequences, than it is done by the compiler
 > implicitly.
 >
 > 1. Standard Conversion + UDC
 > 2. UDC + SC
 >
-> #### BUT NEVER UDC + UDC.
+> #### BUT NEVER UDC + UDC
 
 # ###IMPORTANT###
 
@@ -293,8 +291,7 @@ private:
 > }
 > ```
 
-###### ###REMARK.96###
-
+> **Remark#96**  
 Operator overloading mechanism can also be used for enum types, but since enums are not classes
 their operator functions must be global operator functions.
 

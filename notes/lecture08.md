@@ -1,6 +1,10 @@
 # LECTURE 08
 
-### Exceptions to the overload resolution(function scope resolution)
+## Function Overloading
+
+### Function Overload Resolution
+
+#### Exceptions to the Overload Resolution (Function Scope Resolution)
 
 1.
 
@@ -58,8 +62,7 @@ foo(10);    // IMPORTANT. foo(10) calls foo(int&&) but bar(x) calls bar(int&) be
             // value expression.
 ```
 
-##### ###REMARK.40###
-
+> **Remark#40**  
 > `const` keyword with `typealiases` create top level `const`.
 >
 > ```cpp
@@ -76,8 +79,7 @@ foo(10);    // IMPORTANT. foo(10) calls foo(int&&) but bar(x) calls bar(int&) be
 > iptr const ptr = &x;  // Here const iptr means int* const ptr = &x;
 > ```
 
-##### ###REMARK.41###
-
+> **Remark#41**  
 > For function overloads with multiple parameters, the rule is;  
 > It must have at least one parameter better than the other overloads, and the remaining parameters
 > cannot be worse than the other functions.
@@ -99,8 +101,7 @@ allowed in any one translation unit (some of these may have multiple declaration
 definition is allowed).  
 Programs in violation of ODR are ill-formed.
 
-##### ###REMARK.42###
-
+> **Remark#42**  
 > Some objects do not defy the ODR when defined in different header files if and only if they are
 > defined exactly the same token-by-token;
 >
@@ -125,24 +126,19 @@ int a = func(5);    // Compiler expands this line to int a = 5 * 5.
                     // This expansion is not always done and cannot be forced. Compiler decides it.
 ```
 
-##### ###REMARK.43###
-
+> **Remark#43**
+>
 > - Inline functions and inlined functions are different things.
 > - `inline` keyword lets us define the function in the header file.
 > - `inline` keyword requests this function to be inlined by the compiler, but compiler does not
-
-    have to comply.
-
+>   have to comply.
 > - `inline` keyword does not affect the inline expansion.
 > - `inline` keyword does not defile the ODR.
 > - Defining a function in a header file requires the inclusion of other header files that contain
-
-    the complete types.
-
+>   the complete types.
 > - Member functions are inline functions even if the keyword is not used.
 
-##### ###REMARK.44###
-
+> **Remark#44**  
 > Things that are in the header file but do not defile the ODR;
 >
 > - `inline` Functions
@@ -154,13 +150,11 @@ int a = func(5);    // Compiler expands this line to int a = 5 * 5.
 >   - Alias Templates
 >   - Variable Templates
 
-##### ###REMARK.45###
-
+> **Remark#45**  
 > When used in global scope, `static` keyword creates internal linkage.
 
-##### ###REMARK.46###
-
-> ###### Incomplete Types
+> **Remark#46**  
+> Incomplete Types
 >
 > ```cpp
 > struct Tah;

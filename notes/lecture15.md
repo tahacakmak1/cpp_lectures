@@ -104,8 +104,7 @@ There are two types of operator functions;
   - `operator=` must have `T&` with the same logic.
   - Sign operators must have `T`.
 
-##### ###REMARK.88###
-
+> **Remark#88**  
 > `const` correctness is important in operator overloading.
 >
 > ```cpp
@@ -169,8 +168,7 @@ There are two types of operator functions;
 2. If the operation changes the class instance, as a general rule it should be a member.
 3. Unary and asymmetric binary operators, should be members. Again, as a general rule.
 
-   ##### ###REMARK.89###
-
+> **Remark#89**  
    > Existence of two operators in a compound operator does not imply the existence of the compound
    > operator itself.
    >
@@ -185,8 +183,7 @@ There are two types of operator functions;
    >
    > Having these two operators does not imply `<=` can be used.
 
-   ##### ###REMARK.90###
-
+> **Remark#90**  
    > If you are overloading `<<` and `>>` for input/output for a class, include `iosfwd` instead of
    > `iostream` if you are defining the operators in the implementation (cpp) file. If you are
    > defining them inline then you have to use `iostream`. The difference between `iosfwd` and
@@ -238,8 +235,7 @@ There are two types of operator functions;
    > }
    > ```
 
-   ##### ###REMARK.91###
-
+> **Remark#91**  
    > When overloading comparison operators, the most common practice is defining `==` and `<`
    > operators and, using them in other overloads. Since they are symmetric binary operators, they
    > are generally defined as global operators.
@@ -262,7 +258,7 @@ There are two types of operator functions;
    > }
    > ```
    >
-   > ##### ###REMARK.92###
+> **Remark#92**  
    >
    > > With C++20, if you overload the `==` operator, compiler will default the `!=`. Meaning you
    > > will not have to overload `!=` operator. With C++20 there is also `<=>` operator.
@@ -320,8 +316,7 @@ These operator functions will be studied separately.
 - Must be a member function.
 - Must return an L-Value reference.
 
-##### ###REMARK.93###
-
+> **Remark#93**  
 > For Array-Like Classes there are two overloads of `[]` operator. One for `const` objects and one
 > for non-const objects.  
 > `const` overload will return a `T const&` and non-const overload will return `T&`. This way trying

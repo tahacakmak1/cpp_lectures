@@ -1,5 +1,7 @@
 # LECTURE 02
 
+## C and C++ Differences
+
 In C `char` constants are 4 bytes, but in C++ (they are named character literals) they are 1 byte.  
 In C `"jack"` is `char[5]`, 5 because it ends with `'\0'`, but in C++ it is `char const[5]`.
 
@@ -19,7 +21,7 @@ using pointers, we use containers like `vector<int>::iterator`.
 In C `char str[4] = "jack"` is perfectly legal but does not have null character at the end.  
 In C++ this is a syntax error, must be `char str[5] = "jack"`.
 
-### statement
+<!-- ### statement -->
 
 ### expression
 
@@ -31,7 +33,7 @@ f(x)
 ++x
 x++
 f(x) > g(x)
-x * x + y * y + z * z // in here x * x is named as subexpression.
+x * x + y * y + z * z // in here x * x is called a subexpression.
 ```
 
 In C++ every expression has a data type and a value category(L value expr., R value expr.). Knowing
@@ -55,15 +57,15 @@ p;  // here p is also an L value expression
 | comma (,)  |  R  | Depends on the scenario |
 | ternary    |  R  | Depends on the scenario |
 
-## Value Categories in C++
+### Value Categories in C++
 
-### Primary Value Categories
+#### Primary Value Categories
 
 - PR value (Pure R value)
 - L value
 - X value (eXpired value)
 
-### Combined Value Categories
+#### Combined Value Categories
 
 - PR&nbsp;&nbsp;∪&nbsp;&nbsp;X&nbsp;&nbsp;R Value
 - L&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;∪&nbsp;&nbsp;X&nbsp;&nbsp;GL Value
@@ -80,7 +82,7 @@ p;  // here p is also an L value expression
 - Function Overloading
 - Classes
 
-## References
+### References
 
 References are alternatives to pointers on a language level
 
@@ -89,7 +91,7 @@ References are alternatives to pointers on a language level
 
 In C to use call by reference we use pointers, in C++ we can use references in addition to pointers.
 
-### Reference Categories
+#### Reference Categories
 
 - L value reference (left side reference)
 - R value reference (right side reference)
@@ -118,16 +120,15 @@ int x();    // Value    Initialization
 int x{};    // Value    Initialization
 ```
 
-##### ###REMARK.3###
-
+> **Remark#3**  
+>
 > ```cpp
 > double dval = 5.6;
 > int    ival = dval;   // This assignment has a data loss and an implicit type conversion (from double to int)
 >                       // Conversions that cause data loss are called Narrowing Conversion.
 > ```
 
-##### ###REMARK.4###
-
+> **Remark#4**  
 > Narrowing implicit conversion in a uniform initialization is a syntax error.
 >
 > ```cpp
@@ -135,11 +136,10 @@ int x{};    // Value    Initialization
 > int    ival{dval};     // This is a syntax error.
 > ```
 
-##### ###REMARK.5###
-
+> **Remark#5**  
 > Const variables cannot be default initialized.
 
-<!-- ##### ###REMARK.6### -->
+<!-- > **Remark#6** -->
 <!--  -->
 <!-- > 0 and `nullptr` are different. But in C++ there is `nullptr`. -->
 

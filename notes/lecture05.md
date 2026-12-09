@@ -25,8 +25,8 @@ int* p1     = a; // Here p1 points to the first element of a.
 int(*p2)[5] = &a; // Here p2 points to the array itself.
 ```
 
-##### ###REMARK.17###
-
+> **Remark#17**
+>
 > ```cpp
 > int  a   = 5;
 > int& r_a = a;           // Data type of r_a is int& but the type of expression "r_a" is int.
@@ -37,10 +37,10 @@ int(*p2)[5] = &a; // Here p2 points to the array itself.
 For the %99 of the time;
 
 - To pass an object to a function as call by reference
-- bir fonksiyonun kendisini �a��ran koda bir nesnenin kendisini g�ndermesi
+<!-- - bir fonksiyonun kendisini �a��ran koda bir nesnenin kendisini g�ndermesi -->
 
-##### ###REMARK.18###
-
+> **Remark#18**
+>
 > ```cpp
 > int* g;
 > int* foo() {
@@ -53,8 +53,7 @@ For the %99 of the time;
 > }
 > ```
 
-##### ###REMARK.19###
-
+> **Remark#19**  
 > Returning the address of an automatic lifetime variable is an undefined behaviour.
 
 ```cpp
@@ -62,8 +61,8 @@ void func1(T* x);        // setter-mutator
 void func2(T const* x);  // getter-accessor
 ```
 
-##### ###REMARK.20###
-
+> **Remark#20**
+>
 > ```cpp
 > int           x  = 10;
 > int&          r1 = x;     // VALID
@@ -85,8 +84,8 @@ void func2(T const* x);  // getter-accessor
 | Can be nullptr                     | No null reference                                                          |
 | Can point to a different object    | Cannot be bound to a different object (std::reference_wrapper allows this) |
 
-##### ###REMARK.21###
-
+> **Remark#21**
+>
 > ```cpp
 > int&  r1;     // L value reference
 > int&& r2;     // R value reference
@@ -101,8 +100,7 @@ There are four different type deductions mechanisms;
 3. `decltype(auto)`
 4. &nbsp;template
 
-##### ###REMARK.21###
-
+> **Remark#21**  
 > Type deduction happens in compile time, it has nothing to do with run time.
 
 ### `auto` Type Deduction
@@ -124,8 +122,7 @@ There are four different type deductions mechanisms;
 >                       // not int& y = r.
 > ```
 
-##### ###REMARK.23###
-
+> **Remark#23**  
 If pointers are used in `auto` initializations, low level `const` is not lost but top level `const`
 is lost.
 
@@ -170,20 +167,19 @@ is lost.
   auto       p = ptr;     // As if it is int* p = ptr, so auto = int*.
   ```
 
-##### ###REMARK.24###
-
-- Can also be for function pointers.
-
-  > ```cpp
-  > int foo(int);
-  >
-  > int main() {
-  >     auto x1 = foo();    // As if it is int(*x1)(int) = foo, so auto = int(*)(int).
-  >     auto x2 = foo();    // Exactly same with the line above.
-  >     auto x3 = &x1;      // As if it is int(**x3)(int) = foo, so auto = int(**)(int).
-  >     return 0;
-  > }
-  > ```
+> **Remark#24**  
+> Can also be for function pointers.
+>
+> ```cpp
+> int foo(int);
+>
+> int main() {
+>     auto x1 = foo();    // As if it is int(*x1)(int) = foo, so auto = int(*)(int).
+>     auto x2 = foo();    // Exactly same with the line above.
+>     auto x3 = &x1;      // As if it is int(**x3)(int) = foo, so auto = int(**)(int).
+>     return 0;
+> }
+> ```
 
 ### Reference Collapsing
 
@@ -216,8 +212,7 @@ auto&& r1 = x;      // As if it is int&  r1 = x, so auto = int&.
 auto&& r2 = 10;     // As if it is int&& r2 = 10, so auto = int.
 ```
 
-##### ###REMARK.25###
-
+> **Remark#25**  
 `auto` keyword can be used in comma seprated list declarations but deduction for `auto` for all the
 variables must be the same.
 

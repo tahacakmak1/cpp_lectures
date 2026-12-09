@@ -1,5 +1,7 @@
 # LECTURE 01
 
+## C and C++ Differences
+
 - Syntax Error
 - Well-formed - Ill-formed
 - Valid code - Invalid code
@@ -12,7 +14,7 @@ In C there is name shadowing, in C++ it does not exist.
 In C, `int func()` and `func()` (without an explicit data type declaration) are the same, but in C++
 this does not happen.
 
-## Diffrences About Types and Type Castings
+### Types and Type Castings
 
 - `_Bool` in C is actually a signed int.
 - In C++ `bool` is an actual logic data type.
@@ -28,26 +30,22 @@ this does not happen.
   int  t     = flag2; // value of t is 0
   ```
 
-##### ###REMARK.1###
-
+> **Remark#1**  
 > There is implicit conversion from pointer to `bool` but not from `bool` to pointer.
 
-##### ###REMARK.2###
-
+> **Remark#2**  
 > The most dangerous situation is having a valid code by accident.
 
 ```cpp
-struct Data1
-{
-    int a,b;
+struct Data1 {
+    int a, b;
 };
 
 struct Data1 i;
 
-typedef struct
-{
-    int a,b;
-}Data2;
+typedef struct {
+    int a, b;
+} Data2;
 
 Data2 i;
 ```
@@ -57,7 +55,7 @@ Data2 i;
 - In C structures do not have access control (public, private, etc.), in C++ they do.
 - Typedef also exists in C++, but there is an alternative to this, the "using" keyword.
 
-## Const Semantics
+### Const Semantics
 
 - In C constant variables do not have to be initialized, but in C++ they have to.
 - In C constant variables cannot be used in declarations like `int a[x]`. Applies if variable length
@@ -88,7 +86,7 @@ Data2 i;
   void foo(T const* p);   // in param
   ```
 
-## Scope Leakage
+### Scope Leakage
 
 - Is the scenario where the variable is accessible from outside of it's intended use.
 

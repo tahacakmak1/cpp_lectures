@@ -56,8 +56,7 @@ catch (int x) {
 }
 ```
 
-##### ###REMARK.129###
-
+> **Remark#129**  
 > `try-catch` mechanism should not be used like the traditional ways. This is worse than using the
 > traditional ways of exception handling.  
 > Also, as a general rule, if you have to ask "I've caught an exception, what should I do now?" then
@@ -77,13 +76,11 @@ Can exist in two different ways;
   throw expr;
   ```
 
-##### ###REMARK.130###
-
+> **Remark#130**  
 > Both the C++ and STL has the following built-in exception classes.
 > ![alt text](misc/hierarchy_of_standard_exceptions.png)
 
-##### ###REMARK.131###
-
+> **Remark#131**  
 > When there is an uncaught exception, the `terminate()` from STL will be called and it will call
 > `abort()` (again from STL). Why isn't `abort()` called directly? Because there is another function
 > called `set_terminate()`, which modifies the behaviour of `terminate()`. So if wanted, calling of
@@ -185,8 +182,7 @@ Will have the following output
 > f2 started  
 > myabort called
 
-##### ###REMARK.132###
-
+> **Remark#132**  
 > Exception Safety is the state of code working correctly when exceptions are thrown. If the program
 > has no uncaught exceptions, it is exception safe.
 
@@ -394,8 +390,7 @@ Without a `try`-`catch` block it would have the following output
 > terminate called after throwing an instance of 'int'  
 > Aborted (core dumped)
 
-##### ###REMARK.133###
-
+> **Remark#133**  
 > `try`-`catch` guarantees the destruction of automatic lifetime instances but not dynamically
 > created objects. When an exception occurs, this must be kept in mind on deciding how the program
 > should contiunue.

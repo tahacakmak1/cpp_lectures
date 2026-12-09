@@ -3,6 +3,9 @@
 ## Lecture01
 
 - C and C++ Differences
+  - Types and Type Castings
+  - Const Semantics
+  - Scope Leakage
 
 ## Lecture02
 
@@ -56,7 +59,8 @@
 ## Lecture08
 
 - Function Overloading
-  - Exceptions to the Overload Resolution
+  - Function Overload Resolution
+    - Exceptions to the Overload Resolution
 - One Definition Rule (ODR)
 - Inline Functions
 

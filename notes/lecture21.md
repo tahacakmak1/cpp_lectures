@@ -62,8 +62,8 @@ int main() {
 }
 ```
 
-##### ###REMARK.115###
-
+> **Remark#115**
+>
 > - `public` members of a class is accessible to everyone.
 > - `protected` members of a class is accessible to derived classes and the class itself.
 > - `private` members of a class is accessible only to the class itself, if there are no `friend`
@@ -132,8 +132,7 @@ int main() {
 }
 ```
 
-##### ###REMARK.116###
-
+> **Remark#116**  
 > Downcasting is the opposite of upcasting. It is the casting from a base class to a derived class.
 
 - When initializing a derived class instance, base class of that class will be initialized first.
@@ -252,8 +251,8 @@ Will have the following outpu;
 > Member dtor  
 > Base dtor
 
-##### ###REMARK.117###
-
+> **Remark#117**
+>
 > - Having member variables in the derived class to initialize the members of the base class is a
 >   common pattern.
 > - Derived classes can call the constructors of their direct base class, but not the constructors
@@ -338,8 +337,7 @@ The code block above will have the following output
 
 This behaviour wil be observed with all of the special member functions (Copy Members, Move Members).
 
-##### ###REMARK.118###
-
+> **Remark#118**  
 > This behaviour will also be observed if the functions are defined by the compiler.
 
 ### `using` Declarations Inside a Class
@@ -438,8 +436,7 @@ public:
 };
 ```
 
-##### ###REMARK.119###
-
+> **Remark#119**  
 > `using` declaration can be used for data members as well.
 
 ### Runtime Polymorphism

@@ -16,8 +16,8 @@ greater then the number of remaining characters. To ensure this `std::string::np
   This function reserves the space for the string, it doesn't increase it's size, but it's
   capacity.
 
-##### ###REMARK.109###
-
+> **Remark#109**
+>
 > - Just because it is reserved, it doesn't mean that a position that lies in that capacity is
 >   accessible. This applies for `std::vector` as well.
 >
@@ -46,14 +46,13 @@ greater then the number of remaining characters. To ensure this `std::string::np
 >   std::cout << *++iter << '\n';               // e
 >   ```
 >
-> ##### ###REMARK.110###
+> **Remark#110**  
 >
 > > - `begin()` returns the index to the first element.
 > > - `end()` returns the index that comes after the last element. Values like these are typically
 > >   named as `Sentinel` in programming.
 
-##### ###REMARK.111###
-
+> **Remark#111**  
 > Some operations for strings, like reversing a string, are not part of the string class, but it is
 > in the `algorithm` as global functions. Reason for this is that these kind of functions are used
 > by other containers as well, vector, array, etc.
@@ -130,8 +129,7 @@ std::cout << '|' << str << '|';           // || is the output
    str = std::string{};
    ```
 
-##### ###REMARK.112###
-
+> **Remark#112**  
 > While taking input for a string, `std::cin >> str;` will interpret spaces as separator.
 >
 > ```cpp
@@ -158,8 +156,7 @@ std::cout << '|' << str << '|';           // || is the output
 > std::cout << '|' << str2 << '|';   // |hello|
 > ```
 
-##### ###REMARK.113###
-
+> **Remark#113**  
 > When a substring of any given `std::string` is needed, using `str.substr(pos1, pos2)` can be used
 > but, this causes the copying of the whole substring. If the substring is too long, this operation
 > gets expensive.  
@@ -193,8 +190,7 @@ std::cout << '|' << str << '|';           // || is the output
 > swap(s1, s2);
 > ```
 
-##### ###REMARK.114###
-
+> **Remark#114**  
 > Forshadowing for `attributes`.  
 > In scenarios where the return value of the function must be used, an `[[nodiscard]]` attribute
 > must be used in fucntion declaration.

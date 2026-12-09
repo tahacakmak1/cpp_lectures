@@ -13,13 +13,11 @@
 Move members must leave the object they steal the resource from, in a valid state. An object whose
 resource is stolen, can be reused in an assignment to it.
 
-##### ###REMARK.76###
-
+> **Remark#76**  
 > Resource of a `const` object cannot be stolen (rules of the language prohibits this), nor should
 > you try to steal it.
 
-##### ###REMARK.77###
-
+> **Remark#77**  
 > `std::move()` is a `const` qualified function. So when the argument of move is a const, it also
 > returns `const`.
 >
@@ -44,8 +42,7 @@ resource is stolen, can be reused in an assignment to it.
 > }
 > ```
 
-##### ###REMARK.78###
-
+> **Remark#78**  
 > ![alt text](misc/special_member_functions.png)
 >
 > - If any of the destructor / copy constructor / copy assignment is declared, then move members are
@@ -77,8 +74,7 @@ resource is stolen, can be reused in an assignment to it.
 > ptr->~Myclass();            // Can be done, but must not.
 > ```
 
-#### ###REMARK.79####
-
+> **Remark#79**  
 > WHEN DEFINING COPY OR MOVE ASSIGNMENT, ALWAYS CHECK FOR SELF ASSIGNMENT, TO PREVENT DANGLING
 > POINTERS.
 
@@ -96,8 +92,7 @@ private:
 };
 ```
 
-##### ###REMARK.80###
-
+> **Remark#80**  
 > Constructor Initializer List cannot be used in a delegating constructor.  
 > Calling a constructor must be the only thing that delegating constructor should do.
 
@@ -209,8 +204,7 @@ std::move(x).foo();             // INVALID
 std::move(x).bar();             // VALID
 ```
 
-##### ###REMARK.81###
-
+> **Remark#81**  
 > Member functions can be overloaded with reference qualifiers.
 
 ##### Why Do We Need Reference Qualifiers?
@@ -225,8 +219,7 @@ Myclass{} = x;  // This is not a syntax error, but it is illogical. To turn this
 Myclass& Myclass::operator=(Myclass const&) & = default;
 ```
 
-##### ###REMARK.82###
-
+> **Remark#82**  
 > If one of the overloads of a member function is reference qualified, then all overloads of that
 > function must be qualified.
 
@@ -244,8 +237,7 @@ Myclass x;
 x = 5;              // Implicit Conversion
 ```
 
-##### ###REMARK.83###
-
+> **Remark#83**  
 > This type of conversion is called User-Defined Conversion(UDC).  
 > Compiler can perform an implicit conversion in two ways;
 >
@@ -320,8 +312,7 @@ x = 5;              // Implicit Conversion
 > 3. Explicit functions are omitted from viable functions list in function overloading resolution.
 > 4. Conversion constructors can have more than 1 parameters, but in practice this is rare.
 
-##### ###REMARK.84###
-
+> **Remark#84**  
 > 99% of the time we want conversion constructors to be `explicit`.
 
 ### Copy Elision

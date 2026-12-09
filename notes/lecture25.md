@@ -164,8 +164,7 @@ int main() {
 }
 ```
 
-##### ###QUESTION.2###
-
+> **QUESTION#2**
 > In the above code snippet, will the destructor of the `Myclass` be called for `x`?
 > No it won't, because in C++ for an object to exist, it's constructor must reach it's closign
 > brace. Because of this, there isn't an object to call it's destructor. There is an important
@@ -224,8 +223,7 @@ The output of that scenario would be the following
 > Member dtor  
 > exception caught in main: error
 
-##### ###REMARK.134###
-
+> **Remark#134**  
 > In a scenario where the constructor threw an exception during the creation of a dynamic object,
 > when the `delete` is used on it's pointer the destructor won't be called but the
 > `operator delete()` will be called.
@@ -327,8 +325,7 @@ void bar() noexcept(noexcept(foo())); // Basically means "if foo is a no-throw f
                                       // is also a no-throw function"
 ```
 
-##### ###REMARK.135###
-
+> **Remark#135**  
 > Operand of operator `noexcept` is unevaluated context.  
 > In C++ there are two more unevaluated contexts
 >
@@ -337,12 +334,10 @@ void bar() noexcept(noexcept(foo())); // Basically means "if foo is a no-throw f
 >
 > In C there is only one, operand of `sizeof`.
 
-##### ###REMARK.136###
-
+> **Remark#136**  
 > Destructor of a class always has the implicit `noexcept` specifier.
 
-##### ###REMARK.137###
-
+> **Remark#137**  
 > If a no-throw function throws an exception `std::terminate()` is called in runtime.
 
 ```cpp

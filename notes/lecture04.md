@@ -35,8 +35,7 @@ Compiler tries to produce longest tokens.
  `y` is an identifier and is the fourth token.  
  So `x+++y` becomes `x++ + y`.
 
-##### ###REMARK.14###
-
+> **Remark#14**  
 > After declaration of an array, `a[5]` and `int 5[a]` are the same thing, because `[]` is a pointer
 > operator.  
 > The `[]` operator sums the left operand and the operand between `[]` and deferences the sum.
@@ -51,8 +50,9 @@ Compiler tries to produce longest tokens.
 
 ## Pointers
 
-### Object Pointers -> Address of objects, variables.
+### Object Pointers
 
+- They point to objects or variables.
 - `T*` is the type of address of `T` data type. e.g. `int*`, `double*`, etc.
 - Pointers can be L value or R value. Pointer variable name can be used for L value type pointer.
 - Every object pointer no matter the data type it points to, has the same size, but function pointer
@@ -73,22 +73,22 @@ int* p = &a[5];         // Is a VALID pointer. The end of an array is always a V
 
 - If the object that the pointer points to is dead, than the pointer is invalid.
 
-  ##### ###REMARK.15###
-
-  > ```c
-  > #include <stdio.h>
-  > int main(void) {
-  >     int* p1 = nullptr;    // Is a VALID pointer
-  >     int* p2;
-  >     p2;           // Here p2 is a WILD pointer.
-  >     if (true) {
-  >         int x = 10;
-  >         p2    = &x;
-  >         p2;       // Here p2 is a VALID pointer.
-  >     }
-  >     p2;   // Here p2 is a dangling pointer. Dangling pointers are INVALID pointers.
-  > }
-  > ```
+> **Remark#15**
+>
+> ```c
+> #include <stdio.h>
+> int main(void) {
+>     int* p1 = nullptr;    // Is a VALID pointer
+>     int* p2;
+>     p2;           // Here p2 is a WILD pointer.
+>     if (true) {
+>         int x = 10;
+>         p2    = &x;
+>         p2;       // Here p2 is a VALID pointer.
+>     }
+>     p2;   // Here p2 is a dangling pointer. Dangling pointers are INVALID pointers.
+> }
+> ```
 
 ### Pointer Operators
 
@@ -98,8 +98,7 @@ int* p = &a[5];         // Is a VALID pointer. The end of an array is always a V
 - `*` Indirection (Dereferencing) Operator
   - Yields the value of the object that the pointer points to
 
-###### ###REMARK.16###
-
+> **Remark#16**  
 > Pointer returning functions must never return the adress of automatic local variables.
 > They can return;
 >

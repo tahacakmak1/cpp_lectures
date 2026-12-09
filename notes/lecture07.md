@@ -2,8 +2,8 @@
 
 ## Type Casting
 
-##### ###REMARK.37###
-
+> **Remark#37**
+>
 > - TYPE CASTING DOES NOT CHANGE THE VARIABLE'S ACTUAL TYPE BUT CREATES A TEMPORARY OBJECT IN THAT
 >   TYPE TO USE.
 > - EVERY TYPE CAST IS A POTENTIAL ERROR. MUST BE VERY CAREFUL IN EVERY WAY.
@@ -75,8 +75,7 @@ Three necessities for function overloading;
 3. Function signatures must be different (Function Signature: number of parameters and the type of
    parameters of a function)
 
-##### ###REMARK.38###
-
+> **Remark#38**  
 > Overloaded functions can have different return types.
 >
 > ```cpp
@@ -85,8 +84,8 @@ Three necessities for function overloading;
 > // is a valid overload
 > ```
 
-##### ###REMARK.39###
-
+> **Remark#39**
+>
 > - Top level `const` does not cause different signatures. It just causes redeclaration.
 >
 >   ```cpp

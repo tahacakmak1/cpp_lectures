@@ -55,8 +55,8 @@ int main() {
 }
 ```
 
-##### ###REMARK.141###
-
+> **Remark#141**
+>
 > ```cpp
 > #include <iostream>
 >
@@ -166,8 +166,7 @@ Above code snippet will have the following output
 > mechanism of runtime polymorphism.  
 > This code snippet is written this way purely to demonstrate the purpose of `dynamic_cast`.
 
-##### ###REMARK.143###
-
+> **Remark#143**  
 > `dynamic_cast` has a crucial constraint. It's operand must be a polymorphic type. Due to this,
 > following code snipper is invalid.
 >
@@ -186,8 +185,7 @@ Above code snippet will have the following output
 > Easiest way to overcome this is introducing a `virtual` function to `Base`, which will make `Base`
 > a polymorphic type.
 
-##### ###REMARK.144###
-
+> **Remark#144**  
 > Assume we have a third `class` called `MercedesA180` that inherits from `Mercedes` which inherits
 > from `ICar`. Will the `dynamic_cast` be able to cast the `carptr` that was initialized with
 > `MercedesA180*` to a `Mercedes*` ?  

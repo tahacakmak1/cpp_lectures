@@ -2,11 +2,11 @@
 
 ## Classes
 
-##### Myclass.h
-
 ```cpp
+// Myclass.h
 #ifndef MYCLASS_H
 #define MYCLASS_H
+
 class Myclass {
 public:
     void foo();
@@ -14,9 +14,8 @@ public:
 #endif
 ```
 
-##### Myclass.cpp
-
 ```cpp
+// Myclass.cpp
 #include "Myclass.h"
 
 public void Myclass::foo(){}    // Using access modifiers like this is a syntax error.
@@ -34,8 +33,7 @@ PUBLIC void Myclass::foo(){}    // When a macro is declared without initializati
                                 // this line is exactly the same with void Myclass::foo(){}.
 ```
 
-##### ###REMARK.54###
-
+> **Remark#54**  
 > If an identifier used in a member function without declaration then it is searched in this
 > order;
 >
@@ -47,17 +45,16 @@ PUBLIC void Myclass::foo(){}    // When a macro is declared without initializati
 >    This is the only difference between searching in a member function and searching in a global
 >    function.
 >
->    ##### ###REMARK#.55##
->
->    > If the class is a derived class, before moving to namespace scope, it will move to base base
->    > class scope. This is about inheritance.
+>       > **Remark#55**  
+>       > If the class is a derived class, before moving to namespace scope, it will move to base
+>       > class scope.
 >
 > 5. Namespace scope
 >
-> #### Name lookup happens only once, if the identifier is not found, compiler does not repeat the name lookup
+> Name lookup happens only once, if the identifier is not found, compiler does not repeat the name
+> lookup
 
-##### ###REMARK.56###
-
+> **Remark#56**  
 > Member functions cannot be re-declared.
 
 ### `this` Keyword
@@ -66,8 +63,7 @@ PUBLIC void Myclass::foo(){}    // When a macro is declared without initializati
 - Using it inside of a static member function is a syntax error.
 - `this` is not the instance itself, rather it's the address of the instance.
 
-##### ###REMARK.57###
-
+> **Remark#57**  
 > In some languages `this` correspondents are the object itself.  
 > In C++ `this` is a pointer, `*this` is the object.
 
@@ -134,8 +130,7 @@ int main() {
 }
 ```
 
-##### ###REMARK.58###
-
+> **Remark#58**  
 > Public interface of a `class` consists of the public members of the `class` and the global
 > functions defined in the `class` header file.
 
@@ -149,7 +144,7 @@ void bar(T const* p);   // Function is called accessor, parameter is called in  
 Special case; if the function first takes the argument, uses it and then sets it, then it's argument
 is called in-out parameter.
 
-#### How to send the pointer to the instance of a class as `const` to a member function?
+### How to send the pointer to the instance of a class as `const` to a member function?
 
 To do this we use the const keyword
 
@@ -171,8 +166,8 @@ Non-static member functions can belong to one of the two categories;
 1. `const` Member Functions
 2. Non-`const` Member Functions
 
-##### ###REMARK.59###
-
+> **Remark#59**
+>
 > ```cpp
 > class Myclass {
 > public:
@@ -186,8 +181,8 @@ Non-static member functions can belong to one of the two categories;
 > };
 > ```
 
-##### ###REMARK.60###
-
+> **Remark#60**
+>
 > - `const` member functions cannot call non-`const` member functions, but non-`const` member
 >   functions can call `const` member functions.
 > - A `const` instance of a class can only call `const` member functions.
