@@ -1,5 +1,4 @@
-#ifndef COMPLEX_H
-#define COMPLEX_H
+#pragma once
 
 #include <iostream>
 
@@ -89,4 +88,3 @@ Complex operator*(Complex const&, Complex const&);
 Complex operator-(Complex const&, Complex const&);
 Complex operator+(Complex const&, Complex const&);
 } // namespace complex
-#endif // COMPLEX_H

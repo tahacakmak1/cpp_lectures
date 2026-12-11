@@ -238,3 +238,5 @@
   - More Examples of Template Functions
 - Runtime Type Information (Identification) (RTTI)
   - Using Reference Semantics Instead of Pointer
+  - `dynamic_cast`
+  - `typeid(type)` Operator

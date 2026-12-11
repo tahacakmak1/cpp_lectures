@@ -1,9 +1,7 @@
-#ifndef CAKMAK_H
-#define CAKMAK_H
+#pragma once
+
 #include "taha.h"
 
 #include <iostream>
 
 inline void f3() { std::cout << "&func = " << &func << '\n'; }
-
-#endif

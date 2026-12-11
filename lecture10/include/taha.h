@@ -1,8 +1,6 @@
-#ifndef TAHA_H
-#define TAHA_H
+#pragma once
 
 void func() {
     //
     return;
 }
-#endif

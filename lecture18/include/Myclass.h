@@ -1,5 +1,4 @@
-#ifndef GUARD_BAC70BAE_9FD9_4D5F_BAC1_7803114BAEFB
-#define GUARD_BAC70BAE_9FD9_4D5F_BAC1_7803114BAEFB
+#pragma once
 
 class Myclass {
 public:
@@ -14,5 +13,3 @@ private:
     class Pimple;
     Pimple* _p;
 };
-
-#endif // GUARD_BAC70BAE_9FD9_4D5F_BAC1_7803114BAEFB

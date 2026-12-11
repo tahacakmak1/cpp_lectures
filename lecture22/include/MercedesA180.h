@@ -1,5 +1,4 @@
-#ifndef GUARD_F2FE6C04_04F8_48D9_80B0_2BB158AEE178
-#define GUARD_F2FE6C04_04F8_48D9_80B0_2BB158AEE178
+#pragma once
 
 #include "Mercedes.h"
 
@@ -15,4 +14,3 @@ public:
     void          print(std::ostream& os) const override;
 };
 } // namespace car
-#endif // GUARD_F2FE6C04_04F8_48D9_80B0_2BB158AEE178

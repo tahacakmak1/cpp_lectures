@@ -1,5 +1,5 @@
-#ifndef GUARD_EC237AFF_C170_4346_9A8A_FB682EE584B8
-#define GUARD_EC237AFF_C170_4346_9A8A_FB682EE584B8
+#pragma once
+
 #include <iosfwd>
 
 class Date {
@@ -13,5 +13,3 @@ public:
 private:
     int _d, _m, _y;
 };
-
-#endif // GUARD_EC237AFF_C170_4346_9A8A_FB682EE584B8

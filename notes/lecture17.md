@@ -367,7 +367,8 @@ int main() {
 - Became a popular tool for version control.
 
   ```cpp
-  #define VERSION_1 // or VERSION_2
+  #define VERSION_1
+  // #define VERSION_2
 
   namespace ns {
   #ifdef VERSION_1

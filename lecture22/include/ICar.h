@@ -1,5 +1,4 @@
-#ifndef GUARD_ED45D3BD_EA8B_4BE2_912B_AF36A9C23A2F
-#define GUARD_ED45D3BD_EA8B_4BE2_912B_AF36A9C23A2F
+#pragma once
 
 #include <iosfwd>
 
@@ -25,4 +24,3 @@ public:
     }
 };
 } // namespace car
-#endif // GUARD_ED45D3BD_EA8B_4BE2_912B_AF36A9C23A2F

@@ -1,30 +1,47 @@
 #include <iostream>
 
-class Base {
-public:
-    virtual ~Base() = default;
-};
+template<typename T>
+void func(T const&) {
+    std::cout << typeid(T).name() << '\n';
+}
 
-class Der : public Base {
-public:
-    void foo() { std::cout << "Der::foo() called\n"; }
-};
+class Base {};
+
+class Der : public Base {};
 
 class Dez : public Base {};
 
-void func(Base& baseref) {
-    Der& derref = dynamic_cast<Der&>(baseref);
-    derref.foo();
-}
+class ABCDEFG {};
+
+int foo(int, double) { return 1; }
+
+bool bar(int, double) { return true; }
 
 int main() {
-    try {
-        Der myder;
-        Dez mydez;
-        func(myder);
-        func(mydez);
-    }
-    catch (std::exception const& ex) {
-        std::cout << "Exception caught: " << ex.what() << '\n';
-    }
+    Base        mybase;
+    Der         myder;
+    Dez         mydez;
+    ABCDEFG     myabc;
+    std::string mystring;
+    int         myint;
+    int&        myref = myint;
+    int         arr[5]{};
+    int (&ref)[5] = arr;
+
+    func(mybase);
+    func(myder);
+    func(mydez);
+    func(myabc);
+    func(mystring);
+    func(12);
+    func(12.);
+    func(12.F);
+    func(true);
+    func('a');
+    func("hello world!");
+    func(&myint);
+    func(myref);
+    func(&foo);
+    func(*bar);
+    func(ref);
 }

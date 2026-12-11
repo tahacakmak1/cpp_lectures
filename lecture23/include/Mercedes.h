@@ -1,5 +1,4 @@
-#ifndef GUARD_BDF28EF0_812D_44D8_9A76_759F03993998
-#define GUARD_BDF28EF0_812D_44D8_9A76_759F03993998
+#pragma once
 
 #include "ICar.h"
 
@@ -15,5 +14,3 @@ public:
     void      print(std::ostream& os) const override;
 };
 } // namespace car
-
-#endif // GUARD_BDF28EF0_812D_44D8_9A76_759F03993998

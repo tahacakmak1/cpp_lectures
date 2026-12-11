@@ -4,14 +4,12 @@
 
 ```cpp
 // Myclass.h
-#ifndef MYCLASS_H
-#define MYCLASS_H
+#pragma once
 
 class Myclass {
 public:
     void foo();
 };
-#endif
 ```
 
 ```cpp
